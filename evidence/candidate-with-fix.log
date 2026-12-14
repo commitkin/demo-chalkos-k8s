@@ -1,0 +1,55 @@
+Separate local control, same proposed Go module ZIP as both Commitkin candidate attempts
+ChalkOS    5d607e1ba7f0ee971c2ce1d95a5b5112e8bc8eab
+Consumer   commitkin/demo-chalkos-k8s@b2937e0dd8f83572c6fe0cc7c7df20016637fc39
+Upstream   chalkos-dev/chalkos-k8s@68966f1ec59d737de97b46246d0f4b0362729ca5
+Command    go test -run ^TestOSImageThroughTheClusterRegistry$ ./pkg/registry
+Image      golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+Only change applied in the consumer
+https://github.com/chalkos-dev/chalkos-k8s/commit/5d9d6b736d739842a376422f85b19d9bd1cbf8d5
+git diff 68966f1ec59d737de97b46246d0f4b0362729ca5 5d9d6b736d739842a376422f85b19d9bd1cbf8d5
+diff --git a/pkg/registry/osimage_test.go b/pkg/registry/osimage_test.go
+index 6ca72ab..30e3abf 100644
+--- a/pkg/registry/osimage_test.go
++++ b/pkg/registry/osimage_test.go
+@@ -55,7 +55,10 @@ func TestOSImageThroughTheClusterRegistry(t *testing.T) {
+ 	edgeNode := reader(t, edge, "edge", "router")
+ 	h, contract := ocitest.Header(), ocitest.Contract()
+ 	contract.Metadata = []byte(`{"schemaVersion": 0, "id": "chalkos", "name": "node-metal", "platform": "metal", "rootHash": "` + h.RootHash + `", "kinds": []}`)
+-	img := ocitest.Image(t, h, contract)
++	img, err := ociimage.NewManifests(t.Context(), ocitest.Image(t, h, contract))
++	if err != nil {
++		t.Fatal(err)
++	}
+ 
+ 	for _, readers := range []bool{true, false} {
+ 		var o registrytest.Options
+
+Local Commitkin Go adapter output
+go version go1.27.5 linux/amd64
+3a811e596fff4ea66438a1b8831ba0e1f1721ae43f8c0dce1f79f904ec90939d  /inputs/change.zip
+c320d564548bd8d301e87fd32f7009ba0b4af0df1bd1a56752b0efe9c6c3bb5b  go.sum
+7eca9793db66f739f232134dfef77aacaf6b705edfbe440313361e93f1072412  pkg/registry/osimage_test.go
+github.com/chalkos-dev/chalkos v0.36.0 => /tmp/commitkin-go-target
+chalkbuild from /tmp/commitkin-go-target/pkg/chalkbuild
+a1b7ac7ede9afbc39b6e60d5cc71726549ebdf01037e099655abdb49200cdb74  /tmp/commitkin-go-target/pkg/chalkbuild/registry.go
+func (r Registry) Push(ctx context.Context, ms *ociimage.Manifests, ref string) (string, error) {
+COMMITKIN_PACKAGE {"artifact":"3a811e596fff4ea66438a1b8831ba0e1f1721ae43f8c0dce1f79f904ec90939d","dependencies":"f70f47a3ecca0d76a341d7d818dbf11c323281bec1e765ffe8fe3b5d9a8811c4","installed":"3a811e596fff4ea66438a1b8831ba0e1f1721ae43f8c0dce1f79f904ec90939d","selected_version":"v0.36.0"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+
+Additional direct run in a fresh offline container
+go list -mod=readonly -m all | wc -l
+go test -mod=readonly -count=1 -v -run '^TestOSImageThroughTheClusterRegistry$' ./pkg/registry
+go version go1.27.5 linux/amd64
+3a811e596fff4ea66438a1b8831ba0e1f1721ae43f8c0dce1f79f904ec90939d  /inputs/change.zip
+c320d564548bd8d301e87fd32f7009ba0b4af0df1bd1a56752b0efe9c6c3bb5b  go.sum
+7eca9793db66f739f232134dfef77aacaf6b705edfbe440313361e93f1072412  pkg/registry/osimage_test.go
+github.com/chalkos-dev/chalkos v0.36.0 => /tmp/commitkin-go-target
+chalkbuild from /tmp/commitkin-go-target/pkg/chalkbuild
+a1b7ac7ede9afbc39b6e60d5cc71726549ebdf01037e099655abdb49200cdb74  /tmp/commitkin-go-target/pkg/chalkbuild/registry.go
+func (r Registry) Push(ctx context.Context, ms *ociimage.Manifests, ref string) (string, error) {
+335
+=== RUN   TestOSImageThroughTheClusterRegistry
+--- PASS: TestOSImageThroughTheClusterRegistry (0.34s)
+PASS
+ok  	github.com/chalkos-dev/chalkos-k8s/pkg/registry	0.488s

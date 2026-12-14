@@ -1,0 +1,57 @@
+Commitkin App (2043789) on https://github.com/commitkin/demo-chalkos/pull/1
+Check      https://github.com/commitkin/demo-chalkos/pull/1/checks?check_run_id=151653760796
+Conclusion failure
+A consumer passed on the base and produced a repeatable test or compiler failure on the proposed merge.
+
+Upstream   chalkos-dev/chalkos aa8c65df33480640db7389a97dcda8e5e4288486 -> 5d607e1ba7f0ee971c2ce1d95a5b5112e8bc8eab
+Base       deb4b472092c62489f958a3fa2ae5ec204b78666
+Head       0bf73740cffa40e4d242976fd79f1a2b7971fd25
+Test merge c763c8f66d5d20027d4ea829c8a7a51b78cb902c (same tree as head)
+Consumer   commitkin/demo-chalkos-k8s@b2937e0dd8f83572c6fe0cc7c7df20016637fc39
+Upstream   chalkos-dev/chalkos-k8s@68966f1ec59d737de97b46246d0f4b0362729ca5
+Command    go test -run ^TestOSImageThroughTheClusterRegistry$ ./pkg/registry
+Image      golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+Verified   https://github.com/commitkin/demo-chalkos-k8s/actions/runs/49289046879
+Comparison https://github.com/commitkin/demo-chalkos-k8s/actions/runs/49289749530
+Commitkin 01a27498-5f7c-7fbe-8450-9667ff26b85a
+
+Original chalkos-k8s CI, go vet excerpt from job 150822027010, run 49033264045
+vet: pkg/registry/osimage_test.go:66:92: cannot use img (variable of interface type "github.com/google/go-containerregistry/pkg/v1".Image) as *ociimage.Manifests value in argument to chalkbuild.Registry{…}.Push
+
+Commitkin comparison, downstream job excerpts in order (UTC)
+The first attempt used the base. The next two used the proposed merge in fresh containers.
+Only selection, package and test lines are included. The Go compiler rejected the call before the test ran.
+
+2026-12-14T12:49:47.3452972Z go version go1.27.5 linux/amd64
+2026-12-14T12:49:47.3619868Z 4aad4b95db543242bc534157ee1d91acdf701b23a488f015e2157c8d7aae5524  /inputs/change.zip
+2026-12-14T12:49:47.3625492Z c320d564548bd8d301e87fd32f7009ba0b4af0df1bd1a56752b0efe9c6c3bb5b  go.sum
+2026-12-14T12:49:47.3626816Z 99708d15a7182d1807fad16c98b7c7928c7efb1f471d816a8384a4dab73823a8  pkg/registry/osimage_test.go
+2026-12-14T12:49:47.3665453Z github.com/chalkos-dev/chalkos v0.36.0 => /tmp/commitkin-go-target
+2026-12-14T12:49:47.5359663Z chalkbuild from /tmp/commitkin-go-target/pkg/chalkbuild
+2026-12-14T12:49:47.5363937Z b07e8920e643ecd44a9e1af73d168d83e23075bdf7d39b39b454ffd356ca4e4b  /tmp/commitkin-go-target/pkg/chalkbuild/registry.go
+2026-12-14T12:49:47.5374286Z func (r Registry) Push(ctx context.Context, img v1.Image, ref string) (string, error) {
+2026-12-14T12:49:54.0611974Z COMMITKIN_PACKAGE {"artifact":"4aad4b95db543242bc534157ee1d91acdf701b23a488f015e2157c8d7aae5524","dependencies":"f70f47a3ecca0d76a341d7d818dbf11c323281bec1e765ffe8fe3b5d9a8811c4","installed":"4aad4b95db543242bc534157ee1d91acdf701b23a488f015e2157c8d7aae5524","selected_version":"v0.36.0"}
+2026-12-14T12:49:54.0614537Z COMMITKIN_TEST_START
+2026-12-14T12:50:33.4327902Z COMMITKIN_RESULTS {"Passed":1,"Failures":null}
+2026-12-14T12:50:40.9095744Z go version go1.27.5 linux/amd64
+2026-12-14T12:50:40.9264265Z 3a811e596fff4ea66438a1b8831ba0e1f1721ae43f8c0dce1f79f904ec90939d  /inputs/change.zip
+2026-12-14T12:50:40.9266982Z c320d564548bd8d301e87fd32f7009ba0b4af0df1bd1a56752b0efe9c6c3bb5b  go.sum
+2026-12-14T12:50:40.9268603Z 99708d15a7182d1807fad16c98b7c7928c7efb1f471d816a8384a4dab73823a8  pkg/registry/osimage_test.go
+2026-12-14T12:50:40.9311765Z github.com/chalkos-dev/chalkos v0.36.0 => /tmp/commitkin-go-target
+2026-12-14T12:50:41.0971500Z chalkbuild from /tmp/commitkin-go-target/pkg/chalkbuild
+2026-12-14T12:50:41.0977711Z a1b7ac7ede9afbc39b6e60d5cc71726549ebdf01037e099655abdb49200cdb74  /tmp/commitkin-go-target/pkg/chalkbuild/registry.go
+2026-12-14T12:50:41.0985080Z func (r Registry) Push(ctx context.Context, ms *ociimage.Manifests, ref string) (string, error) {
+2026-12-14T12:50:47.7031646Z COMMITKIN_PACKAGE {"artifact":"3a811e596fff4ea66438a1b8831ba0e1f1721ae43f8c0dce1f79f904ec90939d","dependencies":"f70f47a3ecca0d76a341d7d818dbf11c323281bec1e765ffe8fe3b5d9a8811c4","installed":"3a811e596fff4ea66438a1b8831ba0e1f1721ae43f8c0dce1f79f904ec90939d","selected_version":"v0.36.0"}
+2026-12-14T12:50:47.7033762Z COMMITKIN_TEST_START
+2026-12-14T12:51:26.6873693Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/chalkos-dev/chalkos-k8s/pkg/registry · pkg/registry/osimage_test.go:66:92: cannot use img (variable of interface type \"github.com/google/go-containerregistry/pkg/v1\".Image) as *ociimage.Manifests value in argument to chalkbuild.Registry{…}.Push"]}
+2026-12-14T12:51:33.9564115Z go version go1.27.5 linux/amd64
+2026-12-14T12:51:33.9738430Z 3a811e596fff4ea66438a1b8831ba0e1f1721ae43f8c0dce1f79f904ec90939d  /inputs/change.zip
+2026-12-14T12:51:33.9741695Z c320d564548bd8d301e87fd32f7009ba0b4af0df1bd1a56752b0efe9c6c3bb5b  go.sum
+2026-12-14T12:51:33.9743111Z 99708d15a7182d1807fad16c98b7c7928c7efb1f471d816a8384a4dab73823a8  pkg/registry/osimage_test.go
+2026-12-14T12:51:33.9784799Z github.com/chalkos-dev/chalkos v0.36.0 => /tmp/commitkin-go-target
+2026-12-14T12:51:34.1452527Z chalkbuild from /tmp/commitkin-go-target/pkg/chalkbuild
+2026-12-14T12:51:34.1457201Z a1b7ac7ede9afbc39b6e60d5cc71726549ebdf01037e099655abdb49200cdb74  /tmp/commitkin-go-target/pkg/chalkbuild/registry.go
+2026-12-14T12:51:34.1469041Z func (r Registry) Push(ctx context.Context, ms *ociimage.Manifests, ref string) (string, error) {
+2026-12-14T12:51:40.7407201Z COMMITKIN_PACKAGE {"artifact":"3a811e596fff4ea66438a1b8831ba0e1f1721ae43f8c0dce1f79f904ec90939d","dependencies":"f70f47a3ecca0d76a341d7d818dbf11c323281bec1e765ffe8fe3b5d9a8811c4","installed":"3a811e596fff4ea66438a1b8831ba0e1f1721ae43f8c0dce1f79f904ec90939d","selected_version":"v0.36.0"}
+2026-12-14T12:51:40.7409303Z COMMITKIN_TEST_START
+2026-12-14T12:52:19.6815540Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/chalkos-dev/chalkos-k8s/pkg/registry · pkg/registry/osimage_test.go:66:92: cannot use img (variable of interface type \"github.com/google/go-containerregistry/pkg/v1\".Image) as *ociimage.Manifests value in argument to chalkbuild.Registry{…}.Push"]}
