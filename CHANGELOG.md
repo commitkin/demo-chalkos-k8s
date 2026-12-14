@@ -1,0 +1,230 @@
+# Changelog
+
+## [0.14.3](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.14.2...v0.14.3) (2026-12-12)
+
+
+### Dependencies
+
+* update chalkos to v0.35.0 ([#106](https://github.com/chalkos-dev/chalkos-k8s/issues/106)) ([16031dc](https://github.com/chalkos-dev/chalkos-k8s/commit/16031dcf213952d431c387d2f55cf9efae0513e3))
+* update chalkos-router to v0.14.0 ([#102](https://github.com/chalkos-dev/chalkos-k8s/issues/102)) ([2428e44](https://github.com/chalkos-dev/chalkos-k8s/commit/2428e44e49af2a95dbebbda164b14612e9884d6a))
+* update chalkos-router to v0.15.0 ([#105](https://github.com/chalkos-dev/chalkos-k8s/issues/105)) ([6a911fc](https://github.com/chalkos-dev/chalkos-k8s/commit/6a911fc2ee7dbb46bb876ff48cdd51a978fc25b3))
+* update chalkos-router to v0.16.0 ([#107](https://github.com/chalkos-dev/chalkos-k8s/issues/107)) ([5d824e3](https://github.com/chalkos-dev/chalkos-k8s/commit/5d824e3e7d63127e95c93be6c345dc979e30e560))
+
+## [0.14.2](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.14.1...v0.14.2) (2026-12-12)
+
+
+### Dependencies
+
+* update chalkos-router to v0.13.0 ([#100](https://github.com/chalkos-dev/chalkos-k8s/issues/100)) ([edf2d41](https://github.com/chalkos-dev/chalkos-k8s/commit/edf2d41d10ccb8d7c102811114572672ff520e28))
+
+## [0.14.1](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.14.0...v0.14.1) (2026-12-11)
+
+
+### Dependencies
+
+* update chalkos to v0.34.0 ([#98](https://github.com/chalkos-dev/chalkos-k8s/issues/98)) ([0854dea](https://github.com/chalkos-dev/chalkos-k8s/commit/0854dea5030abf4d516f610fab01f913179762bc))
+
+## [0.14.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.13.2...v0.14.0) (2026-12-11)
+
+
+### Features
+
+* **rollout:** hold etcd's restart reservation while a control plane reboots ([#94](https://github.com/chalkos-dev/chalkos-k8s/issues/94)) ([87de24d](https://github.com/chalkos-dev/chalkos-k8s/commit/87de24d38af7e2d0acd07bfebe3b3912d0649790))
+
+
+### Bug Fixes
+
+* **agent:** hold etcd restarts back on an unknown reservation ([#93](https://github.com/chalkos-dev/chalkos-k8s/issues/93)) ([43d6c33](https://github.com/chalkos-dev/chalkos-k8s/commit/43d6c33b4c1b775b3df2c7be5469e5b55aa9e8f1))
+* **agent:** keep etcd's quorum when renewing control-plane certificates ([#91](https://github.com/chalkos-dev/chalkos-k8s/issues/91)) ([a072c5b](https://github.com/chalkos-dev/chalkos-k8s/commit/a072c5b687911aa88a1c19bee76c8ea928807963))
+
+
+### Dependencies
+
+* update chalkos to v0.33.1 ([#96](https://github.com/chalkos-dev/chalkos-k8s/issues/96)) ([8c6b87a](https://github.com/chalkos-dev/chalkos-k8s/commit/8c6b87aeaf135803a425a68ddbdb7fc26a1712bd))
+* update chalkos-router to v0.12.1 ([#97](https://github.com/chalkos-dev/chalkos-k8s/issues/97)) ([8291775](https://github.com/chalkos-dev/chalkos-k8s/commit/829177554611385b60b57d983dbd4b15e51bc538))
+
+## [0.13.2](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.13.1...v0.13.2) (2026-12-11)
+
+
+### Dependencies
+
+* update chalkos to v0.33.0 ([#85](https://github.com/chalkos-dev/chalkos-k8s/issues/85)) ([be98169](https://github.com/chalkos-dev/chalkos-k8s/commit/be981692d4e196c8ce374d2b1b46ac7e0c30fdf1))
+* update chalkos-router to v0.12.0 ([#89](https://github.com/chalkos-dev/chalkos-k8s/issues/89)) ([e2427e5](https://github.com/chalkos-dev/chalkos-k8s/commit/e2427e57c5264d7852749aa84a37245d85069011))
+
+## [0.13.1](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.13.0...v0.13.1) (2026-12-11)
+
+
+### Dependencies
+
+* update chalkos to v0.32.1 ([#82](https://github.com/chalkos-dev/chalkos-k8s/issues/82)) ([80ccb1d](https://github.com/chalkos-dev/chalkos-k8s/commit/80ccb1d71852be8aac09feb7b604bc38c021315e))
+
+## [0.13.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.12.3...v0.13.0) (2026-12-10)
+
+
+### Features
+
+* **status:** warn when a control plane reaches its peers from another address ([#74](https://github.com/chalkos-dev/chalkos-k8s/issues/74)) ([1c3a2a9](https://github.com/chalkos-dev/chalkos-k8s/commit/1c3a2a930f0bb30ef98c424a146eca0558f61c7a))
+
+## [0.12.3](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.12.2...v0.12.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* let the home lab's nodes join through the router ([#70](https://github.com/chalkos-dev/chalkos-k8s/issues/70)) ([b1ec190](https://github.com/chalkos-dev/chalkos-k8s/commit/b1ec1907947b11b2a427293c0a1e28cdd2615603))
+
+
+### Dependencies
+
+* update chalkos to v0.32.0 ([#71](https://github.com/chalkos-dev/chalkos-k8s/issues/71)) ([3d6b053](https://github.com/chalkos-dev/chalkos-k8s/commit/3d6b053115eb7c86980fff56acdab3d84c591709))
+
+## [0.12.2](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.12.1...v0.12.2) (2026-12-10)
+
+
+### Dependencies
+
+* update chalkos to v0.31.1 ([#68](https://github.com/chalkos-dev/chalkos-k8s/issues/68)) ([a18aa45](https://github.com/chalkos-dev/chalkos-k8s/commit/a18aa459a7a3e7749ea820034a534ed692e4f3cd))
+
+## [0.12.1](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.12.0...v0.12.1) (2026-12-10)
+
+
+### Dependencies
+
+* update chalkos to v0.31.0 ([#65](https://github.com/chalkos-dev/chalkos-k8s/issues/65)) ([5ef7c9c](https://github.com/chalkos-dev/chalkos-k8s/commit/5ef7c9cd2cfc0675f5287b6a4528b9b3c249d3f8))
+
+## [0.12.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.11.0...v0.12.0) (2026-12-10)
+
+
+### Features
+
+* **registry:** let nodes of other clusters read from the cluster registry ([#61](https://github.com/chalkos-dev/chalkos-k8s/issues/61)) ([483d5e4](https://github.com/chalkos-dev/chalkos-k8s/commit/483d5e4a79ef1b67b1a6b74e73641160d8304e82))
+* **registry:** serve chalkos OS images from the cluster registry ([#63](https://github.com/chalkos-dev/chalkos-k8s/issues/63)) ([8decfeb](https://github.com/chalkos-dev/chalkos-k8s/commit/8decfebd8f2f8a12052e160a68cbffd72c7d4cd8))
+
+
+### Dependencies
+
+* update chalkos to v0.30.0 ([#64](https://github.com/chalkos-dev/chalkos-k8s/issues/64)) ([35da0eb](https://github.com/chalkos-dev/chalkos-k8s/commit/35da0ebdea087a4c8d33252e76800c39b154f9be))
+
+## [0.11.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.10.0...v0.11.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* remove the Cluster API guide and fix stale facts ([#57](https://github.com/chalkos-dev/chalkos-k8s/issues/57))
+
+### Documentation
+
+* remove the Cluster API guide and fix stale facts ([#57](https://github.com/chalkos-dev/chalkos-k8s/issues/57)) ([385950e](https://github.com/chalkos-dev/chalkos-k8s/commit/385950ee17bbc61e96beea9850ddcf3162320069))
+
+## [0.10.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.9.0...v0.10.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* follow chalkos 0.27 and chalkos-router 0.10 ([#51](https://github.com/chalkos-dev/chalkos-k8s/issues/51))
+
+### Features
+
+* follow chalkos 0.27 and chalkos-router 0.10 ([#51](https://github.com/chalkos-dev/chalkos-k8s/issues/51)) ([99bc8be](https://github.com/chalkos-dev/chalkos-k8s/commit/99bc8beec690956d5d1ce2c999e8e7249ad0b3c1))
+
+## [0.9.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.8.0...v0.9.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* **homelab:** vm.sh at the top of the example and one cluster file with an air-gap toggle ([#49](https://github.com/chalkos-dev/chalkos-k8s/issues/49))
+
+### Documentation
+
+* **homelab:** vm.sh at the top of the example and one cluster file with an air-gap toggle ([#49](https://github.com/chalkos-dev/chalkos-k8s/issues/49)) ([ebc709e](https://github.com/chalkos-dev/chalkos-k8s/commit/ebc709e49f285057a701a9672643ed2bfa455dd1))
+
+## [0.8.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.7.0...v0.8.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* the images need chalkos v0.26.0 clusters: secrets files of version 5 of one cluster each, and a Bootstrap CA in place of the OS CA.
+
+### Features
+
+* follow chalkos 0.26 and rotate without pauses ([#47](https://github.com/chalkos-dev/chalkos-k8s/issues/47)) ([108dd9e](https://github.com/chalkos-dev/chalkos-k8s/commit/108dd9efb9154584abe05a3410f1633a0a6798e4))
+
+## [0.7.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.6.0...v0.7.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* follow chalkos v0.21.0 MachinePool ([#45](https://github.com/chalkos-dev/chalkos-k8s/issues/45))
+
+### Features
+
+* follow chalkos v0.21.0 MachinePool ([#45](https://github.com/chalkos-dev/chalkos-k8s/issues/45)) ([c1ff6ee](https://github.com/chalkos-dev/chalkos-k8s/commit/c1ff6ee32a22330c86db5068e9ced6eac00f32cb))
+
+## [0.6.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.5.0...v0.6.0) (2026-12-07)
+
+
+### Features
+
+* BGP ([#33](https://github.com/chalkos-dev/chalkos-k8s/issues/33)) ([c53643f](https://github.com/chalkos-dev/chalkos-k8s/commit/c53643f7fb4a6bd1508c8087f6e7733e50106d99))
+* renewals, removal and revocation ([#26](https://github.com/chalkos-dev/chalkos-k8s/issues/26)) ([fa8c08c](https://github.com/chalkos-dev/chalkos-k8s/commit/fa8c08c635d22e011b2c104969af13eb493f2f58))
+* rotations ([#28](https://github.com/chalkos-dev/chalkos-k8s/issues/28)) ([85c23b1](https://github.com/chalkos-dev/chalkos-k8s/commit/85c23b1148dcd0f4d79a81896c079b719604b362))
+* templates and examples ([#39](https://github.com/chalkos-dev/chalkos-k8s/issues/39)) ([fd86ed0](https://github.com/chalkos-dev/chalkos-k8s/commit/fd86ed0c23d79ba8f2ff1c8f4f236cb2c0a8060f))
+* the cluster registry ([#29](https://github.com/chalkos-dev/chalkos-k8s/issues/29)) ([e40cdcd](https://github.com/chalkos-dev/chalkos-k8s/commit/e40cdcdd0e7175d4db3197403b8c3a82a4d6a32b))
+* the cluster registry's operations ([#30](https://github.com/chalkos-dev/chalkos-k8s/issues/30)) ([1be5e4f](https://github.com/chalkos-dev/chalkos-k8s/commit/1be5e4f71917723a00527a90f09150a9a2081e77))
+
+## [0.5.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.4.0...v0.5.0) (2026-12-07)
+
+
+### Features
+
+* allow a downgrade that undoes an upgrade ([#23](https://github.com/chalkos-dev/chalkos-k8s/issues/23)) ([c9c6758](https://github.com/chalkos-dev/chalkos-k8s/commit/c9c6758de2f206c4a49ae3ddb72bcbf7b43bd5d6))
+* the kubeconfig operation ([#22](https://github.com/chalkos-dev/chalkos-k8s/issues/22)) ([dab92e6](https://github.com/chalkos-dev/chalkos-k8s/commit/dab92e620104d5aa90a482296c89c1ab37ba4ead))
+
+
+### Bug Fixes
+
+* bootstrap answers once the control plane serves ([#24](https://github.com/chalkos-dev/chalkos-k8s/issues/24)) ([914f5d7](https://github.com/chalkos-dev/chalkos-k8s/commit/914f5d75d1bce1950fb51529c04720b850641f00))
+
+## [0.4.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.3.0...v0.4.0) (2026-12-07)
+
+
+### Features
+
+* status and etcd operations ([#18](https://github.com/chalkos-dev/chalkos-k8s/issues/18)) ([5709bd9](https://github.com/chalkos-dev/chalkos-k8s/commit/5709bd944e816fe418b5fc3d60a712cc4a5b63e3))
+* the rollout ([#20](https://github.com/chalkos-dev/chalkos-k8s/issues/20)) ([e87758b](https://github.com/chalkos-dev/chalkos-k8s/commit/e87758b4f2a00a01d7d34342074f46e3a053fc29))
+* the rollout's hooks ([#19](https://github.com/chalkos-dev/chalkos-k8s/issues/19)) ([4e7bc75](https://github.com/chalkos-dev/chalkos-k8s/commit/4e7bc75315b3e525f7d19d572b89938b20048d45))
+
+## [0.3.0](https://github.com/chalkos-dev/chalkos-k8s/compare/v0.2.0...v0.3.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* rename chalk8s to chalkos-k8s ([#17](https://github.com/chalkos-dev/chalkos-k8s/issues/17))
+
+### Features
+
+* bring-up ([#15](https://github.com/chalkos-dev/chalkos-k8s/issues/15)) ([6a7dd87](https://github.com/chalkos-dev/chalkos-k8s/commit/6a7dd87dde6ac96a7e6203afa8ac9730150555b1))
+* the agent ([#12](https://github.com/chalkos-dev/chalkos-k8s/issues/12)) ([f425343](https://github.com/chalkos-dev/chalkos-k8s/commit/f4253432043fc8a637c247c13cbf6caa3f600de4))
+* the delivery check ([#13](https://github.com/chalkos-dev/chalkos-k8s/issues/13)) ([e0a9832](https://github.com/chalkos-dev/chalkos-k8s/commit/e0a983293929c5f59bc13624ba4ad12667fe6cc8))
+
+
+### Code Refactoring
+
+* rename chalk8s to chalkos-k8s ([#17](https://github.com/chalkos-dev/chalkos-k8s/issues/17)) ([c97babb](https://github.com/chalkos-dev/chalkos-k8s/commit/c97babb3eb9b4ca40be016d544cefc2bce4a9348))
+
+## [0.2.0](https://github.com/chalkos-dev/chalk8s/compare/v0.1.0...v0.2.0) (2026-12-07)
+
+
+### Features
+
+* containerd, the CNI and the registries ([#9](https://github.com/chalkos-dev/chalk8s/issues/9)) ([b9de9f8](https://github.com/chalkos-dev/chalk8s/commit/b9de9f8ef4d5e58c6cc56593c34e95522d0c86ef))
+* prepare the node and run the kubelet ([#8](https://github.com/chalkos-dev/chalk8s/issues/8)) ([abe3872](https://github.com/chalkos-dev/chalk8s/commit/abe387257ec4fc8ea15f62384bbe8ea681225e66))
+* storage and GPU features ([#6](https://github.com/chalkos-dev/chalk8s/issues/6)) ([093f2cc](https://github.com/chalkos-dev/chalk8s/commit/093f2cce82fdd01523375495d909c529b46ae541))
+* the cluster model and its output ([#4](https://github.com/chalkos-dev/chalk8s/issues/4)) ([b1b27be](https://github.com/chalkos-dev/chalk8s/commit/b1b27beea466c7b53454194a556dc98b52dbe4b7))
+
+## 0.1.0 (2026-12-07)
+
+
+### Features
+
+* keep the kinds' settings once a node holds Kubernetes materials ([904abba](https://github.com/chalkos-dev/chalk8s/commit/904abba6bb64e4326104a9228e08ee9b659033d5))
+* kind rules on the materials fact ([#2](https://github.com/chalkos-dev/chalk8s/issues/2)) ([904abba](https://github.com/chalkos-dev/chalk8s/commit/904abba6bb64e4326104a9228e08ee9b659033d5))

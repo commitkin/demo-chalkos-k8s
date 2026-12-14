@@ -1,0 +1,28 @@
+# CodeRabbit's reviews of pull requests.
+language: en-US
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  auto_review:
+    enabled: true
+    drafts: false
+  path_filters:
+    - "!flake.lock"
+    - "!go.sum"
+  path_instructions:
+    - path: "**/*.go"
+      instructions: >-
+        Go packages are public under pkg/; there are no internal packages. Tests sync on events,
+        never on sleeps. Renderers are pure functions of their input.
+    - path: "**/*.nix"
+      instructions: >-
+        NixOS modules of the Kubernetes flavor on chalkos. Kinds live in the group k8s.chalkos.dev.
+        Units and paths on the node are named k8s-*, and the options chalkos.k8s.*.
+    - path: "modules/k8s/tests/**"
+      instructions: Cases of the image tests; they hold what the schemas and rules refuse.
+chat:
+  auto_reply: true

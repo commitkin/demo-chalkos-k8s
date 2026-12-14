@@ -1,0 +1,23 @@
+# The cluster of TestKubernetesCluster: a control plane and a worker of the e2e image, whose
+# documents the cluster's files and each node's give.
+apiVersion: fleet.chalkos.dev/v1alpha1
+kind: Cluster
+metadata: {name: lab}
+spec:
+  flavor: k8s
+  images:
+    k8s-kvm: {source: {directory: images/k8s-kvm}}
+  # labtest.Setup links the test secrets, CHALKLAB_SECRETS, there, and the test writes a copy in
+  # its place; chalklab installs the cluster's nodes with it.
+  secrets: {file: {path: secrets.json}}
+  files: [cluster/*.yaml]
+---
+apiVersion: fleet.chalkos.dev/v1alpha1
+kind: MachinePool
+metadata: {name: lab}
+spec:
+  clusterRef: {name: lab}
+  imageName: k8s-kvm
+  machines:
+    cp1: {address: 192.168.100.11, files: [nodes/cp1.yaml]}
+    w1: {address: 192.168.100.12, files: [nodes/w1.yaml]}

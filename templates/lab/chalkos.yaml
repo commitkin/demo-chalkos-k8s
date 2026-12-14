@@ -1,0 +1,24 @@
+# The cluster files of the lab: the cluster of the flavor k8s, its image and secrets file, whose
+# nodes all get cluster/, and its nodes, the address chalkctl reaches each at on the lab network
+# and each node's own file in nodes/. chalklab reaches the nodes at ports it forwards instead,
+# through the cluster files it writes into the lab's state directory.
+apiVersion: fleet.chalkos.dev/v1alpha1
+kind: Cluster
+metadata: {name: lab}
+spec:
+  flavor: k8s
+  images:
+    # nix build .#k8s-kvm -o images/k8s-kvm puts the image here.
+    k8s-kvm: {source: {directory: images/k8s-kvm}}
+  secrets: {file: {path: lab.json}}
+  files: [cluster/*.yaml]
+---
+apiVersion: fleet.chalkos.dev/v1alpha1
+kind: MachinePool
+metadata: {name: lab}
+spec:
+  clusterRef: {name: lab}
+  imageName: k8s-kvm
+  machines:
+    cp1: {address: 192.168.100.11, files: [nodes/cp1.yaml]}
+    w1: {address: 192.168.100.12, files: [nodes/w1.yaml]}
